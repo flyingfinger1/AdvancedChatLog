@@ -129,6 +129,7 @@ public class ChatLogScreen extends GuiBase {
                     }
                     button.setDisplayString(findType.getDisplayName());
                     searchText(search.getValue());
+                    return true;
                 }));
         send = new TextFieldRunnable(
                 2,
@@ -295,8 +296,10 @@ public class ChatLogScreen extends GuiBase {
     }
 
     @Override
-    protected void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks) {
-        super.drawContents(ctx, mouseX, mouseY, partialTicks);
+    protected void drawContents(GuiContext ctx) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        super.drawContents(ctx);
         updateScroll();
         int height = this.mc.getWindow().getGuiScaledHeight();
         int width = this.mc.getWindow().getGuiScaledWidth();
@@ -339,7 +342,7 @@ public class ChatLogScreen extends GuiBase {
                 Colors.getInstance().getColorOrWhite("white").color());
         drawHoverStyle(ctx, getHoverStyle(mouseX, mouseY), mouseX, mouseY);
         if (menu != null) {
-            menu.render(ctx, mouseX, mouseY, true);
+            menu.render(ctx, true);
         }
     }
 
